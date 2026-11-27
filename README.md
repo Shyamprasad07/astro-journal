@@ -10,9 +10,9 @@ mocked locally, so there's no backend to set up.
 |---|---|---|
 | <img src="docs/screenshots/iphone/home.png" width="220" alt="Home"> | <img src="docs/screenshots/iphone/journal.png" width="220" alt="Journal"> | <img src="docs/screenshots/iphone/insights.png" width="220" alt="Insights"> |
 
-| Horoscope expanded | New entry | Birth chart |
+| Home page scroll | New entry | Insights page |
 |---|---|---|
-| <img src="docs/screenshots/iphone/home_horoscope_expanded.png" width="220" alt="Horoscope expanded"> | <img src="docs/screenshots/iphone/journal_new_entry.png" width="220" alt="New entry"> | <img src="docs/screenshots/iphone/insights_taurus.png" width="220" alt="Birth chart"> |
+| <img src="docs/screenshots/iphone/home_horoscope_expanded.png" width="220" alt="Home page scroll"> | <img src="docs/screenshots/iphone/journal_new_entry.png" width="220" alt="New entry"> | <img src="docs/screenshots/iphone/insights_taurus.png" width="220" alt="Insights page"> |
 
 <details>
 <summary>iPad</summary>
