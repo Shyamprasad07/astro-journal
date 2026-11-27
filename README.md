@@ -33,6 +33,12 @@ and [docs/screenshots/ipad](docs/screenshots/ipad).
 The preview above is sped up. Click it to watch the full recording
 ([docs/video/app_demo.mp4](docs/video/app_demo.mp4)).
 
+## Download APK
+
+[Download AstroJournal-release.apk](https://github.com/Shyamprasad07/astro-journal/releases/download/v1.0.0/AstroJournal-release.apk)
+(Android, 50 MB). You can also find it on the
+[v1.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v1.0.0).
+
 ## Running it
 
 Requires Flutter 3.50.0 (stable) / Dart 3.14.0.
