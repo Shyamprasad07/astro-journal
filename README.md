@@ -4,12 +4,34 @@ A Flutter app built from the interview Figma design. It covers the **Home**,
 **Journal** and **Insights** screens of an astrology companion app. All data is
 mocked locally, so there's no backend to set up.
 
-## Demo
+## Screenshots
 
-https://github.com/user-attachments/assets/REPLACE_WITH_UPLOADED_VIDEO_ID
+| Home | Journal | Insights |
+|---|---|---|
+| <img src="docs/screenshots/iphone/home.png" width="220" alt="Home"> | <img src="docs/screenshots/iphone/journal.png" width="220" alt="Journal"> | <img src="docs/screenshots/iphone/insights.png" width="220" alt="Insights"> |
 
-If the player doesn't load, the recording is at
-[docs/video/app_demo_github.mp4](docs/video/app_demo_github.mp4).
+| Horoscope expanded | New entry | Birth chart |
+|---|---|---|
+| <img src="docs/screenshots/iphone/home_horoscope_expanded.png" width="220" alt="Horoscope expanded"> | <img src="docs/screenshots/iphone/journal_new_entry.png" width="220" alt="New entry"> | <img src="docs/screenshots/iphone/insights_taurus.png" width="220" alt="Birth chart"> |
+
+<details>
+<summary>iPad</summary>
+
+| Home | Journal | Insights |
+|---|---|---|
+| <img src="docs/screenshots/ipad/home.png" width="280" alt="Home"> | <img src="docs/screenshots/ipad/journal.png" width="280" alt="Journal"> | <img src="docs/screenshots/ipad/insights.png" width="280" alt="Insights"> |
+
+</details>
+
+There are more screenshots in [docs/screenshots/iphone](docs/screenshots/iphone)
+and [docs/screenshots/ipad](docs/screenshots/ipad).
+
+## Demo video
+
+<a href="docs/video/app_demo.mp4"><img src="docs/video/app_demo_preview.gif" width="240" alt="App demo"></a>
+
+The preview above is sped up. Click it to watch the full recording
+([docs/video/app_demo.mp4](docs/video/app_demo.mp4)).
 
 ## Running it
 
@@ -99,37 +121,3 @@ lib/
 - **Performance**: no `Opacity` or `ShaderMask` on large areas. Glows are
   pre-rendered images, and the clock paints inside separate repaint
   boundaries.
-
-## Screenshots
-
-| Home | Journal | Insights |
-|---|---|---|
-| <img src="docs/screenshots/iphone/home.png" width="220" alt="Home"> | <img src="docs/screenshots/iphone/journal.png" width="220" alt="Journal"> | <img src="docs/screenshots/iphone/insights.png" width="220" alt="Insights"> |
-
-| Horoscope expanded | New entry | Birth chart |
-|---|---|---|
-| <img src="docs/screenshots/iphone/home_horoscope_expanded.png" width="220" alt="Horoscope expanded"> | <img src="docs/screenshots/iphone/journal_new_entry.png" width="220" alt="New entry"> | <img src="docs/screenshots/iphone/insights_taurus.png" width="220" alt="Birth chart"> |
-
-<details>
-<summary>iPad</summary>
-
-| Home | Journal | Insights |
-|---|---|---|
-| <img src="docs/screenshots/ipad/home.png" width="280" alt="Home"> | <img src="docs/screenshots/ipad/journal.png" width="280" alt="Journal"> | <img src="docs/screenshots/ipad/insights.png" width="280" alt="Insights"> |
-
-</details>
-
-There are more screenshots in [docs/screenshots/iphone](docs/screenshots/iphone)
-and [docs/screenshots/ipad](docs/screenshots/ipad).
-
-## Known limitations
-
-- Some Insights illustrations are 1x crops from the design, so they look a bit
-  soft on high-density screens. Swapping in higher-resolution PNGs needs no code
-  changes.
-- `flutter_svg` doesn't render SVG blur and noise filters, so I rebuilt those
-  effects with gradients and blurs.
-- The design's sample content is inconsistent: the user is a Gemini on Home, a
-  Cancer on Insights, and the journal shows Libra. I kept the copy as designed
-  but unified the name and birth date.
-- Nothing is saved after the app restarts (by design).

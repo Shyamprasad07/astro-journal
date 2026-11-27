@@ -47,5 +47,3 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Original uncompressed recording (README uses docs/video/app_demo_github.mp4)
-docs/video/app_demo.mp4
