@@ -21,8 +21,9 @@ class JournalCoverCard extends StatelessWidget {
   final String signName;
   final VoidCallback? onTap;
 
+  /// Figma frame of the journal, spiral rings included. The cover, the rings
+  /// and the open book are all drawn in this coordinate space.
   static const Size designSize = Size(363, 418);
-  static const int _ringCount = 13;
 
   @override
   Widget build(BuildContext context) {
@@ -30,29 +31,67 @@ class JournalCoverCard extends StatelessWidget {
       onTap: onTap,
       scale: 0.985,
       semanticLabel: '$title, $signName. Open journal',
-      child: AspectRatio(
-        aspectRatio: designSize.width / designSize.height,
-        child: FittedBox(
-          child: SizedBox.fromSize(
-            size: designSize,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                _coverBase(),
-                _spineShadow(),
-                _zodiacWheel(),
-                _centreGlow(),
-                _signGlyph(),
-                ..._sparkles(),
-                ..._corners(),
-                _titlePlate(),
-                ..._spiralRings(),
-                _pageEdge(),
-              ],
-            ),
-          ),
-        ),
+      child: JournalDesignBox(
+        child: JournalCoverArt(title: title, signName: signName),
       ),
+    );
+  }
+}
+
+/// Lays [child] out at [JournalCoverCard.designSize] and scales it to fit the
+/// available width, keeping the design's aspect ratio.
+class JournalDesignBox extends StatelessWidget {
+  const JournalDesignBox({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = JournalCoverCard.designSize;
+    return AspectRatio(
+      aspectRatio: size.width / size.height,
+      child: FittedBox(
+        child: SizedBox.fromSize(size: size, child: child),
+      ),
+    );
+  }
+}
+
+/// The closed cover in [JournalCoverCard.designSize] coordinates. The board
+/// starts at [boardLeft]; the spiral binding hangs to its left.
+class JournalCoverArt extends StatelessWidget {
+  const JournalCoverArt({
+    super.key,
+    required this.title,
+    required this.signName,
+    this.showRings = true,
+  });
+
+  final String title;
+  final String signName;
+
+  /// The open book draws the rings itself, above the turning pages.
+  final bool showRings;
+
+  /// Left edge of the cover board, which is also the spine it turns around.
+  static const double boardLeft = 28;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        _coverBase(),
+        _spineShadow(),
+        _zodiacWheel(),
+        _centreGlow(),
+        _signGlyph(),
+        ..._sparkles(),
+        ..._corners(),
+        _titlePlate(),
+        if (showRings) const Positioned.fill(child: JournalSpiralRings()),
+        _pageEdge(),
+      ],
     );
   }
 
@@ -226,23 +265,6 @@ class JournalCoverCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _spiralRings() {
-    return [
-      for (var i = 0; i < _ringCount; i++)
-        Positioned(
-          left: 11,
-          top: 13 + 30.0 * i,
-          width: 41,
-          height: 14.6,
-          child: AppSvg(
-            i == 0
-                ? AppAssets.journalSpiralRingTop
-                : AppAssets.journalSpiralRing,
-          ),
-        ),
-    ];
-  }
-
   Widget _pageEdge() {
     return Positioned(
       right: 0,
@@ -255,6 +277,35 @@ class JournalCoverCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(1),
         ),
       ),
+    );
+  }
+}
+
+/// The spiral binding in [JournalCoverCard.designSize] coordinates. Each ring
+/// carries its own punched hole, so it reads correctly over cover or paper.
+class JournalSpiralRings extends StatelessWidget {
+  const JournalSpiralRings({super.key});
+
+  static const int _ringCount = 13;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        for (var i = 0; i < _ringCount; i++)
+          Positioned(
+            left: 11,
+            top: 13 + 30.0 * i,
+            width: 41,
+            height: 14.6,
+            child: AppSvg(
+              i == 0
+                  ? AppAssets.journalSpiralRingTop
+                  : AppAssets.journalSpiralRing,
+            ),
+          ),
+      ],
     );
   }
 }

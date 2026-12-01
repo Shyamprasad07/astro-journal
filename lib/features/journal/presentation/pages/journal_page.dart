@@ -16,6 +16,7 @@ import '../../../../core/widgets/ornament_divider.dart';
 import '../../../../core/widgets/status_views.dart';
 import '../cubit/journal_cubit.dart';
 import '../widgets/journal_background.dart';
+import 'journal_book_page.dart';
 import '../widgets/journal_entry_card.dart';
 import '../widgets/month_selector.dart';
 import '../widgets/recent_entries_header.dart';
@@ -65,6 +66,17 @@ class JournalPage extends StatelessWidget {
 
 void _openNewEntry(BuildContext context) =>
     context.pushNamed(AppRoutes.journalNewEntryName);
+
+/// Opens the book; if the reader asked to write from inside it, the editor
+/// follows once the book has settled back onto the page.
+Future<void> _openBook(BuildContext context) async {
+  final result = await context.pushNamed<JournalBookResult>(
+    AppRoutes.journalBookName,
+  );
+  if (result != JournalBookResult.writeEntry || !context.mounted) return;
+  await Future<void>.delayed(JournalBookPage.reverseTransitionDuration);
+  if (context.mounted) _openNewEntry(context);
+}
 
 /// Phone layout: title, cover and entries in one scrolling column.
 class _CompactJournal extends StatelessWidget {
@@ -173,10 +185,13 @@ class _Cover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return JournalCoverCard(
-      title: state.cover!.title,
-      signName: state.cover!.signName,
-      onTap: () => _openNewEntry(context),
+    return Hero(
+      tag: JournalBookPage.heroTag,
+      child: JournalCoverCard(
+        title: state.cover!.title,
+        signName: state.cover!.signName,
+        onTap: () => _openBook(context),
+      ),
     );
   }
 }

@@ -23,6 +23,12 @@ mocked locally, so there's no backend to set up.
 
 </details>
 
+### Open journal book (v2.0.0)
+
+| Cover opening | Contents | Page turn | Entry page | Fresh page |
+|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/journal_book_opening.png" width="160" alt="Cover opening"> | <img src="docs/screenshots/iphone/journal_book_contents.png" width="160" alt="Contents"> | <img src="docs/screenshots/iphone/journal_book_page_turn.png" width="160" alt="Page turn"> | <img src="docs/screenshots/iphone/journal_book_entry.png" width="160" alt="Entry page"> | <img src="docs/screenshots/iphone/journal_book_fresh_page.png" width="160" alt="Fresh page"> |
+
 There are more screenshots in [docs/screenshots/iphone](docs/screenshots/iphone)
 and [docs/screenshots/ipad](docs/screenshots/ipad).
 
@@ -35,8 +41,10 @@ The preview above is sped up. Click it to watch the full recording
 
 ## Download APK
 
-[Download AstroJournal-release.apk](https://github.com/Shyamprasad07/astro-journal/releases/download/v1.0.0/AstroJournal-release.apk)
+[Download AstroJournal-release.apk](https://github.com/Shyamprasad07/astro-journal/releases/download/v2.0.0/AstroJournal-release.apk)
 (Android, 50 MB). You can also find it on the
+[v2.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v2.0.0),
+which adds the open journal book. The first version is still on the
 [v1.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v1.0.0).
 
 ## Running it
@@ -59,6 +67,14 @@ Pixel 7 emulator. `flutter analyze` reports no issues.
   card, and the journal cover that opens the Journal tab.
 - **Journal**: month chips to filter entries, recent entries list, add-entry
   form with validation, entry detail page and an empty state.
+- **Open journal book**: tapping the journal cover lifts the book off the page
+  (shared Hero) onto a blurred backdrop, and the cover swings open in 3D around
+  the spiral binding. Inside, a contents page lists every entry with page
+  numbers, and each entry has its own ruled page. Swipe or use the arrows to
+  turn pages; the page curls over the spine with perspective and a cast shadow.
+  The last page offers "Write an Entry". Closing (✕, back, tapping outside or
+  flipping back past the contents) riffles the pages back, shuts the cover and
+  returns the book to the Journal tab.
 - **Insights**: period tabs (yesterday to year), an animated birth-chart wheel
   where tapping a badge brings that sign to the centre, plus astrology and
   numerology sections.
@@ -124,6 +140,10 @@ lib/
   a side rail.
 - **Animations** (section reveals, clock rings, chart wheel, tab cross-fades)
   respect the system's reduced-motion setting through `AppMotion.resolve`.
+- **Book page turns** are driven by one `position` value (leaves turned so
+  far), so drags, flings, arrow taps and multi-page jumps share the same
+  animation. Only the turning leaf and the one beneath it are built, and each
+  page is cached in a `RepaintBoundary` while it rotates.
 - **Performance**: no `Opacity` or `ShaderMask` on large areas. Glows are
   pre-rendered images, and the clock paints inside separate repaint
   boundaries.

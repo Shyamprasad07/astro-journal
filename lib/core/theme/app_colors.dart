@@ -60,4 +60,12 @@ abstract final class AppColors {
 
   // Accents used by illustrations.
   static const Color luckyPink = Color(0xFFFF5C9A);
+
+  // Open journal: paper pages and the backdrop behind the book.
+  static const Color paper = Color(0xFFFFFDF6);
+  static const Color paperShade = Color(0xFFFBF5E1);
+  static const Color paperEdge = Color(0xFFE4DAB6);
+  static const Color paperRule = Color(0x33298EA0);
+  static const Color paperMargin = Color(0x59FF5C9A);
+  static const Color bookBackdrop = Color(0xFF051214);
 }

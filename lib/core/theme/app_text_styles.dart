@@ -266,4 +266,59 @@ abstract final class AppTextStyles {
     height: 1.2,
     color: AppColors.black,
   );
+
+  // Open journal. Page styles are in the book's design units and scale with it.
+
+  static const TextStyle bookEyebrow = TextStyle(
+    fontFamily: AppFonts.geist,
+    fontSize: 9.5,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 1.4,
+    height: 1.2,
+    color: AppColors.primary,
+  );
+
+  static const TextStyle bookTitle = TextStyle(
+    fontFamily: AppFonts.arvo,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    height: 1.25,
+    color: AppColors.tealInk,
+  );
+
+  /// Body copy on ruled paper: each line is exactly 22 units tall.
+  static const TextStyle bookBody = TextStyle(
+    fontFamily: AppFonts.satoshi,
+    fontSize: 13,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.1,
+    height: 22 / 13,
+    color: AppColors.grey800,
+  );
+
+  static const TextStyle bookPageNumber = TextStyle(
+    fontFamily: AppFonts.geist,
+    fontSize: 10,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.6,
+    height: 1.2,
+    color: AppColors.grey500,
+  );
+
+  static const TextStyle bookChromeTitle = TextStyle(
+    fontFamily: AppFonts.arvo,
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+    color: AppColors.creamText,
+  );
+
+  static const TextStyle bookChromeLabel = TextStyle(
+    fontFamily: AppFonts.geist,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.2,
+    height: 1.2,
+    color: AppColors.creamText,
+  );
 }

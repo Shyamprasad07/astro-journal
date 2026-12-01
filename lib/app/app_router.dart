@@ -7,6 +7,7 @@ import '../features/goals/presentation/pages/goals_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/insights/presentation/pages/insights_page.dart';
 import '../features/journal/presentation/pages/add_journal_entry_page.dart';
+import '../features/journal/presentation/pages/journal_book_page.dart';
 import '../features/journal/presentation/pages/journal_entry_page.dart';
 import '../features/journal/presentation/pages/journal_page.dart';
 import 'app_shell.dart';
@@ -14,7 +15,9 @@ import 'app_shell.dart';
 /// Declarative routes: a stateful shell with one branch per tab so each tab
 /// keeps its own navigator and scroll position.
 GoRouter createAppRouter() {
+  final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.home,
     routes: [
       StatefulShellRoute(
@@ -65,6 +68,14 @@ GoRouter createAppRouter() {
                       ),
                     ),
                   ),
+                  // Shown above the shell so the open book covers the
+                  // navigation bar.
+                  GoRoute(
+                    path: AppRoutes.journalBook,
+                    name: AppRoutes.journalBookName,
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: _bookPage,
+                  ),
                 ],
               ),
             ],
@@ -81,6 +92,29 @@ GoRouter createAppRouter() {
         ],
       ),
     ],
+  );
+}
+
+/// See-through page for the open journal. The book travels between screens
+/// as a [Hero] and the page fades its own backdrop from the route animation,
+/// so the transition itself adds nothing.
+CustomTransitionPage<JournalBookResult> _bookPage(
+  BuildContext context,
+  GoRouterState state,
+) {
+  final reduceMotion = MediaQuery.disableAnimationsOf(context);
+  return CustomTransitionPage<JournalBookResult>(
+    key: state.pageKey,
+    opaque: false,
+    transitionDuration: reduceMotion
+        ? Duration.zero
+        : JournalBookPage.transitionDuration,
+    reverseTransitionDuration: reduceMotion
+        ? Duration.zero
+        : JournalBookPage.reverseTransitionDuration,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+        child,
+    child: const JournalBookPage(),
   );
 }
 
