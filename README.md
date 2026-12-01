@@ -43,9 +43,7 @@ The preview above is sped up. Click it to watch the full recording
 
 [Download AstroJournal-release.apk](https://github.com/Shyamprasad07/astro-journal/releases/download/v2.0.0/AstroJournal-release.apk)
 (Android, 50 MB). You can also find it on the
-[v2.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v2.0.0),
-which adds the open journal book. The first version is still on the
-[v1.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v1.0.0).
+[v2.0.0 release page](https://github.com/Shyamprasad07/astro-journal/releases/tag/v2.0.0).
 
 ## Running it
 
